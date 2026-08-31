@@ -91,4 +91,4 @@ A continuación se presentan los **8 escenarios de calidad (RC-01 a RC-08)** que
 
 ---
 
-_Fuente: Hoja de Trabajo — Semana 4 — Modelos de Arquitectura, Diseño Detallado y Diseño de Experimentos. Solventa — MISW4501 Proyecto Final, Universidad de los Andes. Autores: Edwin Hurtado, Harold Bartolo, Sergio Barrera, Juan Restrepo. v1.0 — 30 de agosto de 2026._
+
