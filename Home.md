@@ -20,7 +20,7 @@ Publicados con GitHub Pages desde `main`. Cómo usarlos: [Guía de usuario](Guia
 
 - **[Guía de usuario](Guia-de-usuario)** — cómo usar la web (clientes, operaciones y socios) y la app móvil, con capturas.
 - **[Patrones de diseño UI/UX](Patrones-UI-UX)** — catálogo de patrones de interfaz, mapa de flujos, accesibilidad WCAG 2.2 AA e implementación de los mockups.
-- **[Design System v2](Design-System)** — principios, colores, tipografía, espaciado y componentes base.
+- **[Design System v2 (PDF)](https://juanjoserestrepo33.github.io/Proyecto_Grupo_13/DesignSystem/Solventa_Design_System_v2.pdf)** — versión vigente usada por los mockups. La [versión 1.0 en texto](Design-System) conserva principios, tipografía, espaciado y componentes base.
 - **[Sistema de navegación](Sistema-de-Navegacion)** — estructura de navegación web y móvil, flujos y estados.
 
 ## Planeación

@@ -1,3 +1,6 @@
+> 📄 **Versión vigente: [Design System v2 (PDF)](https://juanjoserestrepo33.github.io/Proyecto_Grupo_13/DesignSystem/Solventa_Design_System_v2.pdf)** — paleta índigo/violeta, botones en píldora y componentes que usan los mockups.
+> Esta página conserva la **versión 1.0** en texto (principios, tipografía, espaciado, componentes y guía de implementación).
+
 # SOLVENTA: DESIGN SYSTEM
 ## Guía Visual, Componentes y Patrones de Interacción
 

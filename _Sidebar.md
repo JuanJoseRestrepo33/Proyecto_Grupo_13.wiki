@@ -13,7 +13,8 @@
 **Experiencia de usuario**
 - [Guía de usuario](Guia-de-usuario)
 - [Patrones de diseño UI/UX](Patrones-UI-UX)
-- [Design System v2](Design-System)
+- [Design System v2 (PDF)](https://juanjoserestrepo33.github.io/Proyecto_Grupo_13/DesignSystem/Solventa_Design_System_v2.pdf)
+- [Design System v1.0](Design-System)
 - [Sistema de navegación](Sistema-de-Navegacion)
 
 **Planeación**
