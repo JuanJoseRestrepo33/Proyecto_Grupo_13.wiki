@@ -7,6 +7,15 @@ Wiki del proyecto final (MISW4501, Universidad de los Andes).
 - **[Backlog de Arquitectura — ASR](Backlog-Arquitectura-ASR)** — escenarios de calidad (RC-01…RC-08), restricciones, decisiones estructurales, tácticas, modelos por vista, diseño detallado y experimentos (Hoja de Trabajo — Semana 4).
 - **[Patrones de diseño por vista](Patrones-de-diseno-por-vista)** — cada patrón aplicado, el RC que favorece, la vista donde se observa y el razonamiento (Semana 5).
 
+## Mockups navegables
+
+| Canal | Enlace |
+|---|---|
+| 🖥️ Web | [https://juanjoserestrepo33.github.io/Proyecto_Grupo_13/web/login.html](https://juanjoserestrepo33.github.io/Proyecto_Grupo_13/web/login.html) |
+| 📱 Móvil | [https://juanjoserestrepo33.github.io/Proyecto_Grupo_13/mobile/login.html](https://juanjoserestrepo33.github.io/Proyecto_Grupo_13/mobile/login.html) |
+
+Publicados con GitHub Pages desde `main`. Cómo usarlos: [Guía de usuario](Guia-de-usuario).
+
 ## Experiencia de usuario y producto
 
 - **[Guía de usuario](Guia-de-usuario)** — cómo usar la web (clientes, operaciones y socios) y la app móvil, con capturas.

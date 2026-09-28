@@ -6,6 +6,10 @@
 - [Backlog de Arquitectura — ASR](Backlog-Arquitectura-ASR)
 - [Patrones de diseño por vista](Patrones-de-diseno-por-vista)
 
+**Mockups**
+- [Web](https://juanjoserestrepo33.github.io/Proyecto_Grupo_13/web/login.html)
+- [Móvil](https://juanjoserestrepo33.github.io/Proyecto_Grupo_13/mobile/login.html)
+
 **Experiencia de usuario**
 - [Guía de usuario](Guia-de-usuario)
 - [Patrones de diseño UI/UX](Patrones-UI-UX)
