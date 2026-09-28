@@ -27,6 +27,9 @@ Publicados con GitHub Pages desde `main`. Cómo usarlos: [Guía de usuario](Guia
 
 - **[Backlog y plan de sprints](Backlog-y-plan-de-sprints)** — 20 features estimadas y su distribución en sprints.
 
+## Retroalimentación
+- **[Lecciones aprendidas](Lecciones aprendidas)**
+
 ## Enlaces
 
 - [Tablero del proyecto](https://github.com/users/JuanJoseRestrepo33/projects/3)
