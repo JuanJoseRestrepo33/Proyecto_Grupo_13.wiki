@@ -19,3 +19,6 @@
 
 **Planeación**
 - [Backlog y plan de sprints](Backlog-y-plan-de-sprints)
+
+**Lecciones Aprendidas**
+- [Lecciones Aprendidas](Lecciones-aprendidas)
