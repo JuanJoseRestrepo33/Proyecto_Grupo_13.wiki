@@ -83,7 +83,7 @@ A continuación se presentan los **8 escenarios de calidad (RC-01 a RC-08)** que
 
 > **Pendiente:** completar la hipótesis y el criterio de éxito de EXP-04; las lecciones describen el problema de concurrencia y D-06, pero no detallan el diseño del experimento.
 
-> **Pendiente:** documentar los puntos geográficos de EXP-03: Bogotá y Cali, según la indicación de revisión. El wiki no describe las pruebas ni sus resultados por ciudad.
+> **Pendiente:** EXP-03 tiene como puntos de prueba geográficos Bogotá y Cali. El wiki no describe las pruebas ni sus resultados por ciudad.
 
 ## 8. Trazabilidad ASR → Táctica → Modelo → Experimento
 
