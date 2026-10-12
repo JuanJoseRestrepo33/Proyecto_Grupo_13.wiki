@@ -21,16 +21,16 @@ Publicados con GitHub Pages desde `main`. Cómo usarlos: [Guía de usuario](Guia
 - **[Guía de usuario](Guia-de-usuario)** — cómo usar la web (clientes, operaciones y socios) y la app móvil, con capturas.
 - **[Patrones de diseño UI/UX](Patrones-UI-UX)** — catálogo de patrones de interfaz, mapa de flujos, accesibilidad WCAG 2.2 AA e implementación de los mockups.
 - **[Design System v2 (PDF)](https://juanjoserestrepo33.github.io/Proyecto_Grupo_13/DesignSystem/Solventa_Design_System_v2.pdf)** — versión vigente usada por los mockups. La [versión 1.0 en texto](Design-System) conserva principios, tipografía, espaciado y componentes base.
-- **[Sistema de navegación](Sistema-de-Navegacion)** — estructura de navegación web y móvil, flujos y estados.
+- **[Sistema de navegación](Sistema-de-Navegacion)** — versión 1.0 histórica; la navegación vigente (4 destinos inferiores en móvil) está en [Patrones UI/UX](Patrones-UI-UX).
 
 ## Planeación
 
-- **[Backlog y plan de sprints](Backlog-y-plan-de-sprints)** — 20 features estimadas y su distribución en sprints.
+- **[Backlog y plan de sprints](Backlog-y-plan-de-sprints)** — plan histórico del PRY1: 4 sprints, 20 features y 154 puntos. El plan vigente del PRY2 tiene **3 sprints de 2, 2 y 3 semanas, 11 features y 102 puntos**, según [Lecciones aprendidas, sección 4.2](Lecciones-aprendidas#42-planear-sobre-el-calendario-real). Ver el [tablero vigente (Project 4)](https://github.com/users/JuanJoseRestrepo33/projects/4/views/1).
 
 ## Retroalimentación
 - **[Lecciones aprendidas](Lecciones-aprendidas)**
 
 ## Enlaces
 
-- [Tablero del proyecto](https://github.com/users/JuanJoseRestrepo33/projects/3)
+- [Tablero vigente del PRY2 (Project 4)](https://github.com/users/JuanJoseRestrepo33/projects/4/views/1)
 - [Backlog (issues)](https://github.com/JuanJoseRestrepo33/Proyecto_Grupo_13/issues)

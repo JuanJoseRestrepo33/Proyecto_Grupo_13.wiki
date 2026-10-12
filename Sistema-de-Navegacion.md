@@ -1,3 +1,7 @@
+> **Versión 1.0 histórica:** esta página conserva el diseño inicial. La referencia vigente para navegación móvil (**4 destinos inferiores**) es [Patrones UI/UX](Patrones-UI-UX).
+
+> **Pendiente:** aclarar las áreas táctiles de la v1 frente al mínimo de **44×44 px** documentado en [Patrones UI/UX](Patrones-UI-UX). El [Design System v1](Design-System) especifica botones de 40/32 px de altura y el [Sistema de navegación v1](Sistema-de-Navegacion), ítems de drawer de 52 px de altura, sin detallar ambas dimensiones del área táctil. Consultar el [Design System v2 vigente](https://juanjoserestrepo33.github.io/Proyecto_Grupo_13/DesignSystem/Solventa_Design_System_v2.pdf); las tablas de la v1 se conservan como referencia histórica.
+
 # 🧭 SOLVENTA: SISTEMA DE NAVEGACIÓN
 ## Web + Móvil | UX Flows | Componentes | Accesibilidad
 

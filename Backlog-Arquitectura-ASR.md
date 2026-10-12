@@ -17,6 +17,10 @@ A continuación se presentan los **8 escenarios de calidad (RC-01 a RC-08)** que
 | RC-07 | Como responsable de operación, cuando se pierde una región completa, quiero que el servicio conmute a la región de respaldo con pérdida mínima de información. | Disponibilidad | Failover a región en warm-standby con RTO ≤ 5 min; réplica de datos asíncrona hacia la región de respaldo. |
 | RC-08 | Como auditor, cuando reviso una decisión de pricing/suscripción, quiero reconstruirla al 100% con sus variables de entrada, la versión de regla aplicada y el consentimiento asociado. | Seguridad (explicabilidad / trazabilidad) | Registro de auditoría inmutable (append-only); reconstrucción de la decisión al 100%; ninguna decisión registrada puede modificarse, solo añadirse una nueva versión con referencia a la anterior. |
 
+> **Pendiente:** revisar la parametrización canónica del timeout de Open Finance de 700 ms. [Lecciones aprendidas, sección 3.1](Lecciones-aprendidas#31-el-experimento-corrige-parámetros-no-solo-confirma-tácticas) reporta p95 de 705 ms con ese tiempo de espera en el camino del usuario y un máximo de 123 ms, sin errores, tras las correcciones D-01 a D-03. El wiki no detalla el nuevo timeout; se conservan los 700 ms hasta que el equipo documente el valor vigente.
+
+> **Pendiente:** validar el RTO regional (meta ≤ 5 min). [Lecciones aprendidas, sección 3.5](Lecciones-aprendidas#35-la-nube-cuesta-y-algunas-pruebas-son-irreversibles) confirma el cambio de región de respaldo a `southamerica-west1`, pero la prueba de caída regional no se ejecutó: el RTO regional sigue sin validar. La implementación multirregión en el PRY2 requiere una decisión del equipo.
+
 ## 2. Restricciones (RN / RT)
 
 | Id | Restricción | Impacto en la arquitectura |
@@ -75,6 +79,11 @@ A continuación se presentan los **8 escenarios de calidad (RC-01 a RC-08)** que
 | EXP-01 | Circuit Breaker + Caché de perfil mantiene el journey de cotización dentro del presupuesto de latencia aun con Open Finance degradado o caído. | RC-01, RC-03 — ¿son correctos el timeout de 700 ms y el umbral de apertura (>10% de fallos)? | En (b) 800 ms + 15% error: p95 ≤ 250 ms y p99 ≤ 500 ms. En (c) proveedor caído: journey ≥ 99,9% usando caché. | [#77](https://github.com/JuanJoseRestrepo33/Proyecto_Grupo_13/issues/77) |
 | EXP-02 | La cola + consumidores auto-escalados absorben 1.000.000 de eventos en 10 minutos sin pérdida y sin degradar el canal transaccional. | RC-02 — ¿bastan el particionamiento y el nº de consumidores? ¿la verificación de idempotencia es cuello de botella? | ≥ 1.000.000 de eventos en ≤ 10 min, 0% de pérdida, canal de cotización p95 ≤ 250 ms durante la prueba. | [#78](https://github.com/JuanJoseRestrepo33/Proyecto_Grupo_13/issues/78) |
 | EXP-03 | La topología multi-zona con región de respaldo cumple RTO/RPO objetivo sin penalizar la latencia normal. | RC-03/RC-07, RC-01 — ¿qué proveedor/región da la mejor relación latencia-costo? ¿el failover real cumple? | RTO ≤ 10 min (zona) / ≤ 5 min (región), RPO ≤ 30 s, y la región primaria elegida ofrece el mejor p95. | [#79](https://github.com/JuanJoseRestrepo33/Proyecto_Grupo_13/issues/79) |
+| EXP-04 | Auditoría: verificación de la cadena de hashes bajo concurrencia real. | RC-08 — integridad del registro de auditoría. | No especificado en el wiki. [Lecciones aprendidas, sección 3.2](Lecciones-aprendidas#32-el-entorno-define-qué-se-puede-concluir) reporta 80 eslabones "rotos" sin alteración de datos y la corrección D-06. | No documentado en el wiki. |
+
+> **Pendiente:** completar la hipótesis y el criterio de éxito de EXP-04; las lecciones describen el problema de concurrencia y D-06, pero no detallan el diseño del experimento.
+
+> **Pendiente:** EXP-03 tiene como puntos de prueba geográficos Bogotá y Cali. El wiki no describe las pruebas ni sus resultados por ciudad.
 
 ## 8. Trazabilidad ASR → Táctica → Modelo → Experimento
 
@@ -87,7 +96,7 @@ A continuación se presentan los **8 escenarios de calidad (RC-01 a RC-08)** que
 | RC-05 Modificabilidad | Encapsulación por módulos + adaptador | Funcional / Información | 4.5 | — |
 | RC-06 Integración | Adaptador + API Gateway + versionado semántico | Funcional (C&C) | 4.5 | — |
 | RC-07 Disponibilidad (multi-región) | Recuperación multi-región; warm standby | Despliegue | 4.3 | EXP-03 |
-| RC-08 Seguridad / explicabilidad | Registro de auditoría inmutable (append-only) | Información | 4.4 | — |
+| RC-08 Seguridad / explicabilidad | Registro de auditoría inmutable (append-only) | Información | 4.4 | EXP-04 |
 
 ---
 
