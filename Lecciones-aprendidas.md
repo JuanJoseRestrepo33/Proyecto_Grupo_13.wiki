@@ -19,7 +19,7 @@ Lo planteamos como una retrospectiva basada en evidencia y no en impresiones. Ca
 | 7 | Prototipo final, resultados de experimentación, arquitectura ajustada, plan inicial del PRY2 | Prototipo web y móvil en GitHub Pages, informe con 4 experimentos y ejecución en Google Cloud, arquitectura ajustada, Project 4 con el plan del PRY2 |
 | 8 | Cierre: arquitectura final, historias del sprint 1, prototipo con documentación técnica y guía de usuario, lecciones aprendidas, tablero cerrado | Este documento y los demás entregables de cierre |
 
-### 2.2 Recorrido semana a semana
+### 2.2 Entregables consolidados
 
 - **Arquitectura**: documento con vistas funcional, de despliegue y de información; catálogo de patrones con su trazabilidad hacia los requisitos de calidad.
 - Experimentación: cuatro experimentos (EXP-01 a EXP-04); infraestructura en Google Cloud aprovisionada con Terraform (GKE, Cloud SQL, Memorystore, Pub/Sub); ocho decisiones corregidas o propuestas (D-01 a D-08).
@@ -208,7 +208,10 @@ La lección que resume el ciclo es que el trabajo técnico bien hecho no basta s
 
 ## 11. Fuentes
 
-- Retroalimentación del tutor a las entregas de las.
+- Retroalimentación del tutor a las entregas.
+
+> **Pendiente:** precisar las semanas de esta fuente. La referencia original terminaba en "a las entregas de las"; el contexto menciona varias semanas, pero no determina el alcance completo.
+
 - Rúbricas Proyecto 1 v5 y enunciados de las entregas de las semanas 1 a 8.
 - Acta de constitución del proyecto Solventa (riesgos, restricciones e interesados).
 - Resultados Experimentación — Semana 7, grupo 13 (hipótesis, veredictos, decisiones D-01 a D-08 y limitaciones).

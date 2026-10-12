@@ -1,3 +1,5 @@
+> **Referencia histórica:** esta página conserva el plan histórico del PRY1: 4 sprints, 20 features y 154 puntos. El plan vigente del PRY2 tiene **3 sprints de 2, 2 y 3 semanas, 11 features y 102 puntos**, según [Lecciones aprendidas, sección 4.2](Lecciones-aprendidas#42-planear-sobre-el-calendario-real). Ver el [tablero vigente (Project 4)](https://github.com/users/JuanJoseRestrepo33/projects/4/views/1).
+
 # Backlog priorizado y plan de 8 semanas
 
 Estimación en story points (planning poker, escala Fibonacci) de las 20 features del repositorio, y su distribución en 4 sprints de 2 semanas, con el backend repartido por dominio de negocio entre Sergio y Juan.

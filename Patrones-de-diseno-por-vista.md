@@ -25,10 +25,14 @@ Trazabilidad entre los patrones aplicados en la arquitectura, el requisito de ca
 | **RC-06 Facilidad de integración** | API Gateway + versionado v1/v2 | Vista Funcional (C&C) · Despliegue 1/3 | Alta de socio con contratos estándar, OAuth2 y cuotas; v1 y v2 en simultáneo sin tocar el núcleo |
 | **RC-06 Facilidad de integración** | Adapter (capa de adaptadores de integración) | Modelo de Componentes 2/3 · Despliegue 3/3 | Sustituir un proveedor externo (KYC, pagos, ACORD, firma) no propaga cambios a los módulos del núcleo |
 | **RC-06 Facilidad de integración** | Modelo de "Socio de Distribución" con credenciales y cuota | Información (modelo de datos) | Aislamiento y control de consumo por socio a nivel de datos |
-| **RC-07 Disponibilidad (región)** | Warm standby (región de respaldo us-east1) | Despliegue 3/3 · Información (2/2) | Failover de región en ≤ 5 min sin reconstruir infraestructura desde cero |
-| **RC-07 Disponibilidad (región)** | Replicación asíncrona cross-region + réplica de lectura promotable | Despliegue 3/3 · Información (2/2) | Mantiene us-east1 al día con RPO acotado (≤ 30 s) y la réplica se promueve a primaria |
+| **RC-07 Disponibilidad (región)** | Warm standby (región de respaldo southamerica-west1) | Despliegue 3/3 · Información (2/2) | Failover de región en ≤ 5 min sin reconstruir infraestructura desde cero |
+| **RC-07 Disponibilidad (región)** | Replicación asíncrona cross-region + réplica de lectura promotable | Despliegue 3/3 · Información (2/2) | Mantiene southamerica-west1 al día con RPO acotado (≤ 30 s) y la réplica se promueve a primaria |
 | **RC-08 Trazabilidad / auditoría** | Audit Log / almacén append-only (event sourcing parcial) | Modelo de Componentes 1/3 · Información (Log de Decisión) | Registro inmutable con `version_regla`, `variables_entrada`, `timestamp`; ninguna decisión se modifica, solo se versiona |
 | **RC-08 Trazabilidad / auditoría** | Referencias cruzadas en el Log de Decisión (`id_cotizacion`, `id_consentimiento`) | Información (modelo de datos) | Permite reconstruir una decisión de pricing/suscripción al 100 % con su consentimiento asociado |
+
+> **Pendiente:** revisar la parametrización canónica del timeout de Open Finance de 700 ms. [Lecciones aprendidas, sección 3.1](Lecciones-aprendidas#31-el-experimento-corrige-parámetros-no-solo-confirma-tácticas) reporta p95 de 705 ms con ese tiempo de espera en el camino del usuario y un máximo de 123 ms, sin errores, tras las correcciones D-01 a D-03. El wiki no detalla el nuevo timeout; se conservan los 700 ms hasta que el equipo documente el valor vigente.
+
+> **Pendiente:** validar el RTO regional (meta ≤ 5 min). [Lecciones aprendidas, sección 3.5](Lecciones-aprendidas#35-la-nube-cuesta-y-algunas-pruebas-son-irreversibles) confirma el cambio de región de respaldo a `southamerica-west1`, pero la prueba de caída regional no se ejecutó: el RTO regional sigue sin validar. La implementación multirregión en el PRY2 requiere una decisión del equipo.
 
 ## Nomenclatura
 
