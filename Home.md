@@ -33,4 +33,5 @@ Publicados con GitHub Pages desde `main`. Cómo usarlos: [Guía de usuario](Guia
 ## Enlaces
 
 - [Tablero vigente del PRY2 (Project 4)](https://github.com/users/JuanJoseRestrepo33/projects/4/views/1)
+- [Velocity chart del PRY2 (Project 4 → Insights)](https://github.com/users/JuanJoseRestrepo33/projects/4/insights/2)
 - [Backlog (issues)](https://github.com/JuanJoseRestrepo33/Proyecto_Grupo_13/issues)

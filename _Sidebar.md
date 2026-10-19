@@ -21,6 +21,7 @@
 - [Backlog y plan de sprints (histórico PRY1: 4 sprints / 154 puntos)](Backlog-y-plan-de-sprints)
 - [Plan vigente PRY2: 3 sprints (2, 2 y 3 semanas), 11 features / 102 puntos](Lecciones-aprendidas#42-planear-sobre-el-calendario-real)
 - [Tablero vigente (Project 4)](https://github.com/users/JuanJoseRestrepo33/projects/4/views/1)
+- [Velocity chart (Project 4 → Insights)](https://github.com/users/JuanJoseRestrepo33/projects/4/insights/2)
 
 **Retroalimentación**
 - [Lecciones Aprendidas](Lecciones-aprendidas)
