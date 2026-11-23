@@ -20,6 +20,21 @@ Complementa las [Lecciones aprendidas](Lecciones-aprendidas).
 
 ## El formato
 
+DAKI es un formato de retrospectiva ágil que reparte las ideas del equipo en cuatro cuadrantes: **Drop**,
+**Add**, **Keep** e **Improve**. A diferencia de un simple «qué salió bien y qué salió mal», obliga a
+convertir cada observación en una decisión: dejar algo, empezar algo, conservarlo o mejorarlo. Lo usamos
+porque el proyecto cerraba tres sprints y queríamos salir con acuerdos concretos para la entrega final, no
+solo con una lista de problemas.
+
+**Cómo la hicimos:**
+
+1. Cada integrante escribió sus ítems en el tablero de Miro, desde su parte del trabajo (backend, web,
+   móvil o cloud), con un ejemplo real del sprint que lo respaldara.
+2. Pusimos en común los cuatro cuadrantes y agrupamos los ítems que se repetían. Esos son los temas de
+   [En qué coincidimos](#en-qué-coincidimos).
+3. Cada integrante convirtió sus ítems en **acciones propuestas**, con un responsable y un momento de
+   revisión (la daily, el planning o la entrega final), para revisarlas en la próxima retrospectiva.
+
 | Cuadrante | Pregunta |
 |---|---|
 | **Drop** (dejar) | ¿Qué hicimos que no aportó y conviene dejar de hacer? |
