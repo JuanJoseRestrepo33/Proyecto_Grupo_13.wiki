@@ -1,3 +1,8 @@
+> **Actualizado al 23 nov 2026.** Las secciones 1 a 10 son las lecciones del Proyecto Final I, tal como se
+> escribieron al cierre de la semana 8. La [sección 11](#11-lecciones-del-proyecto-final-2-sprints-1-a-3)
+> agrega lo que aprendimos en los tres sprints del Proyecto Final 2 y cómo nos fue con las recomendaciones
+> de la sección 9.1. La retrospectiva del equipo está en [Retrospectiva del proyecto (DAKI)](Retrospectiva-DAKI).
+
 ## 1. Introducción
 
 Este documento recoge las lecciones que dejó el Proyecto Final I, las ocho semanas en las que diseñamos la arquitectura de Solventa, la validamos con experimentos y construimos el prototipo navegable web y móvil que guiará la implementación del Proyecto Final 2.
@@ -128,6 +133,8 @@ En conjunto, el tablero no reflejaba el trabajo real del PRY1: arquitectura, exp
 
 **Aprendizaje**. La documentación dispersa cuesta tiempo en cada entrega y confunde a quien revisa. Cada artefacto debe tener un único lugar oficial, y el README debe servir como índice actualizado que enlace todo, incluida la documentación que viva fuera del repositorio.
 
+> **Al 23 nov 2026:** el README ya no tiene secciones TODO. Describe la arquitectura, cómo ejecutar cada componente y el enlace al tablero, y sirve de índice de la documentación del repositorio (#329). Las decisiones de arquitectura quedaron como ADR en `docs/adr/` y el informe de calidad en `docs/calidad/`.
+
 ## 6. Lecciones de experiencia de usuario y prototipo
 
 ### 6.1 El design system da coherencia y velocidad
@@ -206,7 +213,99 @@ El Proyecto Final I nos deja un balance claro. En lo técnico, el enfoque de dis
 
 La lección que resume el ciclo es que el trabajo técnico bien hecho no basta si no queda registrado, integrado y trazado donde el equipo y el evaluador lo pueden ver. El Proyecto Final 2 exige exactamente eso: código desplegado, sprints sin arrastre y una arquitectura que se cumple tal como se prometió. Estas lecciones son nuestro punto de partida para lograrlo.
 
-## 11. Fuentes
+## 11. Lecciones del Proyecto Final 2 (sprints 1 a 3)
+
+### 11.1 Cómo nos fue
+
+| Sprint | Fechas | Comprometido | Release |
+|---|---|---|---|
+| 1 | 5 – 18 oct | 32 puntos (arquitectura base, cotización y consentimiento) | Sin release propio |
+| 2 | 19 oct – 1 nov | 36 puntos (cinco historias de punta a punta) | `v0.1.0`, el primero en `main` (19 oct). `v0.2.0` no existe |
+| 3 | 2 – 22 nov | 42 puntos, más MOB-F03 como *stretch* (13) | `v0.3.0` (22 nov) |
+| Entrega final | 23 – 29 nov | Sin funcionalidades nuevas | `v1.0.0`, en curso |
+
+En el PRY2 se fusionaron unos 130 PR. Al cierre del Sprint 3 todas las historias comprometidas y el *stretch*
+quedaron cerradas, sin issues abiertos en el Project 4. ARQ-05 cumplió sus siete criterios en *staging*.
+
+### 11.2 Seguimiento de las recomendaciones de la sección 9.1
+
+| Recomendación | Qué pasó |
+|---|---|
+| Resolver la tensión entre ARQ-01 y la topología de los experimentos | Resuelta con la [ADR 0003](https://github.com/JuanJoseRestrepo33/Proyecto_Grupo_13/blob/develop/docs/adr/0003-topologia-de-despliegue-cloud-run.md): Cloud Run y Cloud SQL en una región, sin Kubernetes |
+| Decidir y documentar la multirregión | Decidido en la ADR 0003: no se implementa por su costo. RC-07 queda como limitación declarada |
+| Historias habilitadoras de autenticación y roles | Cumplida en parte. La sesión del cliente en web y app (WEB-F13, MOB-F01) entró en el Sprint 2. Los roles internos (operaciones y socios) siguen solo en el prototipo |
+| Historias del sprint con mockup, criterios, escenarios y ASR | Cumplida: cada sprint tiene su documento de historias con criterios, partes, responsables y capturas |
+| Comprometer solo lo que se puede terminar | Cumplida en lo comprometido. MOB-F03 se dejó como *stretch* y entró el último día |
+| Desplegar en la nube desde el sprint 1 | Cumplida: CD a Cloud Run en cada merge a `develop`, con prueba de humo y E2E web |
+| Tablero separado y al día | Mejoró frente al PRY1, pero hubo issues en *Todo* con código ya fusionado |
+| Prueba de caída de región | No se hizo, porque no hay multirregión (ADR 0003). En su lugar se probó el caos con una réplica menos a mitad de la carga, sin errores |
+| Cobertura de pruebas por encima del 70 % | Cumplida: el CI la exige en backend, BFF, web y app, también sobre el código nuevo |
+
+### 11.3 La carga muestra lo que las pruebas unitarias no
+
+**Qué pasó**. Las pruebas unitarias y las E2E pasaban, pero k6 a 1.000 cotizaciones por minuto destapó dos
+cuellos de botella al final del Sprint 3: el núcleo abría una conexión nueva a PostgreSQL por cada
+operación, y la `db-f1-micro` no tenía CPU suficiente. Se resolvieron con un pool por módulo (#300) y con
+una `db-g1-small` (#314). Además, dos veces el problema estuvo en la medición: una E2E revocaba el
+consentimiento de la cuenta de prueba a mitad de la carga (#310), y las primeras corridas reutilizaban
+cotizaciones vigentes, así que casi no escribían en la base (#312).
+
+**Aprendizaje**. Es la lección 3.3 otra vez: hay que validar el instrumento y los datos antes de medir. Y la
+carga tiene que correr desde la primera semana del sprint, no cuando ya está todo integrado. El detalle
+está en el [informe de ARQ-05](https://github.com/JuanJoseRestrepo33/Proyecto_Grupo_13/blob/develop/docs/calidad/informe-arq05.md).
+
+### 11.4 Los contratos primero permiten trabajar en paralelo
+
+**Qué pasó**. Los contratos OpenAPI del BFF (`bff-web` y `bff-movil`) y el BFF único con dos routers
+([ADR 0001](https://github.com/JuanJoseRestrepo33/Proyecto_Grupo_13/blob/develop/docs/adr/0001-bff-unico-dos-routers.md))
+dejaron que backend, web y móvil avanzaran al tiempo. La web y la app trabajaron contra mocks del contrato
+mientras el backend se terminaba. El backend del Sprint 3 quedó completo el 8 nov y la integración fue
+directa.
+
+**Aprendizaje**. Un contrato acordado temprano vale más que un backend terminado temprano. Lo que no está en
+el contrato se rompe: los enums cerrados de la app (`SiguientePaso`, `EstadoSiniestro`) no admiten valores
+nuevos, y algunos códigos de error del núcleo no llegaron a los contratos.
+
+### 11.5 Las dependencias de infraestructura bloquean más que el código
+
+**Qué pasó**. Las E2E móviles estuvieron listas semanas antes de poder correrlas, porque el environment
+`staging` no tenía `WEB_URL`, `NUCLEO_URL` ni el token interno. La E2E web del seguimiento (#201) estuvo
+bloqueada casi toda una semana por un secreto. El primer aprovisionamiento de producción falló en un bucket
+recién creado, un caso que *staging* ya no mostraba (#334).
+
+**Aprendizaje**. Los secretos, las variables y los ambientes que necesita cada historia se listan en el
+planning, con responsable. Un ambiente nuevo encuentra errores que el ambiente viejo esconde: hay que
+aprovisionarlo antes del último día.
+
+### 11.6 Un ambiente apagado parece un error
+
+**Qué pasó**. Para ahorrar costos, Cloud SQL se apaga cada noche. Con la base apagada, el CD de `develop`
+quedaba en rojo en la prueba de humo, aunque el código estuviera bien, y había que revisar el log para
+saberlo.
+
+**Aprendizaje**. Ahorrar en la nube también es una decisión de diseño (como en la lección 3.5), y su costo
+operativo tiene que estar a la vista: el CD avisa si la base está apagada, y antes de cada demo hay una
+lista de chequeo (base encendida, CD en verde y E2E pasando).
+
+### 11.7 Lo que se deja para el cierre se acumula
+
+**Qué pasó**. El código se fusionaba a tiempo, pero las capturas, la guía de usuario, el README y el cierre
+de las historias se concentraron en los últimos días del sprint. El *stretch* MOB-F03 entró el día del
+cierre. Hubo issues en *Todo* con código ya fusionado. Un «Cierra #134» en un PR no cerró el issue, porque
+GitHub solo reconoce `Closes`, `Fixes` o `Resolves`.
+
+**Aprendizaje**. Una historia está terminada cuando su documentación y su evidencia están en el repositorio,
+no cuando su código está fusionado. La evidencia automática del CI (las capturas que toma el emulador) quita
+trabajo manual del cierre.
+
+### 11.8 Qué nos llevamos
+
+- Experimentar, medir y corregir sigue funcionando, ahora con código desplegado y no solo con experimentos.
+- GitFlow con `ci-ok`, CodeQL y revisión cruzada dio un historial que se puede revisar y revertir PR por PR.
+- La infraestructura como workflows con aprobación (aprovisionar, encender o apagar la base, caos y auditoría alterada) hizo que las pruebas se pudieran repetir.
+- Lo que falta mejorar es el ritmo: carga y documentación desde el inicio del sprint, revisiones en un día y dependencias claras en el planning. Los acuerdos están en la [retrospectiva DAKI](Retrospectiva-DAKI).
+
+## 12. Fuentes
 
 - Retroalimentación del tutor a las entregas.
 
@@ -219,3 +318,4 @@ La lección que resume el ciclo es que el trabajo técnico bien hecho no basta s
 - Repositorio JuanJoseRestrepo33/Proyecto_Grupo_13: issues #1 a #79, README.md, docs/backlog-sprint-plan.md, docs/patrones-ui-ux.md, docs/guia-de-usuario/, DesignSystem/ y solventa-experiments/.
 - GitHub Project 3, "Proyecto Grupo013" (tablero del PRY1), y GitHub Project 4, "Capstone project Dashboard" (plan del PRY2).
 - Correo de recomendaciones del tutor Erick Julián Coral Crespo para las semanas 7 y 8.
+- Para la sección 11: los documentos de historias de los sprints 1 a 3 (`docs/HistoriasUsuarioSprint1.md` a `docs/HistoriasUsuarioSprint3.md`), las ADR de `docs/adr/`, el informe de ARQ-05 (`docs/calidad/informe-arq05.md`), `docs/devops.md`, los PR del PRY2 (en especial #300, #310, #312, #314, #325, #328 a #334), los releases `v0.1.0` y `v0.3.0` y el Project 4.
