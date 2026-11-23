@@ -1,12 +1,22 @@
 # Retrospectiva del proyecto (DAKI)
 
-Al cierre del Sprint 3 (noviembre de 2026), antes de la entrega final, el equipo hizo una retrospectiva
-del proyecto con el formato **DAKI**: cada integrante revisó cómo trabajó durante los sprints y propuso qué
-dejar de hacer, qué empezar a hacer, qué conservar y qué mejorar. Los aportes se agruparon por tema en un
-tablero de Miro, y de ahí salen los acuerdos que el equipo lleva a la entrega final y al siguiente
-proyecto. Complementa las [Lecciones aprendidas](Lecciones-aprendidas).
+Al cierre del Sprint 3 (22 de noviembre de 2026), antes de la entrega final, el equipo hizo una
+retrospectiva del proyecto con el formato **DAKI**: cada integrante revisó cómo trabajó durante los sprints
+y propuso qué dejar de hacer, qué empezar a hacer, qué conservar y qué mejorar. Los aportes se agruparon
+por tema en un tablero de Miro, y de ahí salen los acuerdos que el equipo lleva a la entrega final y al
+siguiente proyecto. Esta página recoge los aportes de cada integrante y los temas en que coincidimos.
+Complementa las [Lecciones aprendidas](Lecciones-aprendidas).
 
 **Tablero de la retrospectiva:** [Miro · Retrospectiva DAKI del proyecto](https://miro.com/app/board/uXjVEKiUvHQ=/)
+
+## Contenido
+
+- [El formato](#el-formato)
+- [Aportes de Juan](#aportes-de-juan-cloud-pruebas-de-carga-y-caos-documentación)
+- [Aportes de Sergio](#aportes-de-sergio-backend-e-integración)
+- [Aportes de Harold](#aportes-de-harold-web-y-e2e-web)
+- [Aportes de Edwin](#aportes-de-edwin-móvil-y-e2e-móvil)
+- [En qué coincidimos](#en-qué-coincidimos)
 
 ## El formato
 
@@ -63,3 +73,109 @@ proyecto. Complementa las [Lecciones aprendidas](Lecciones-aprendidas).
 | Revisar cada PR en máximo un día hábil | Todos | Daily |
 | Hacer la checklist de staging antes de cada demo | Juan | Antes de la entrega final |
 | Avisar en el grupo cualquier bloqueo de más de un día | Todos | Daily |
+
+## Aportes de Sergio (backend e integración)
+
+### Drop (dejar)
+
+| Qué | Por qué |
+|---|---|
+| Documentar todo el último día | El README raíz y la guía de la billetera se completaron en la noche del cierre (#329, #331) |
+| Cerrar historias tarde | El backend de WEB-F03 quedó fusionado el 8 nov, pero la historia se cerró el 21 nov, cuando llegaron sus demás partes |
+
+### Add (agregar)
+
+| Qué | Por qué |
+|---|---|
+| Probar carga apenas se fusiona | Los problemas del pool de conexiones y de la base aparecieron en las corridas de k6 al final del sprint |
+| Repartir antes las tareas de ARQ-05 | El pool de conexiones y la identidad en PostgreSQL se definieron tarde, con poco margen para la carga |
+| Pedir tareas al terminar las mías | Al final no tenía issues abiertos mientras otros estaban cargados |
+| Verificar cada endpoint en staging | En local con datos en memoria no se ven los errores de concurrencia, como el de #313 |
+
+### Keep (conservar)
+
+| Qué | Por qué |
+|---|---|
+| Entregar el backend temprano | Todo el backend del Sprint 3 estuvo en `develop` el 8 nov y destrabó la web y la app |
+| Revisar contra código y contrato | Las revisiones comparan rutas, DTO y textos con el contrato del BFF antes de aprobar |
+| Corregir rápido lo de carga | La alta concurrente en identidad (409 en vez de 500) se corrigió con pruebas en un día (#313) |
+| Respetar contratos y enums cerrados | La app lee `SiguientePaso` y `EstadoSiniestro` como enums cerrados de Kotlin: agregar valores la rompe |
+
+### Improve (mejorar)
+
+| Qué | Por qué |
+|---|---|
+| Responder revisiones más rápido | Las revisiones se acumularon en los últimos días del sprint |
+| Documentar decisiones técnicas al momento | Códigos nuevos como 409 `suscripcion_en_conflicto` y 422 `requerimientos_no_admitidos` no quedaron en los contratos del BFF |
+| Reportar riesgos en un issue | Riesgos como el número de conexiones posibles frente al límite de la base quedaron en comentarios de PR, no en el tablero |
+
+## Aportes de Harold (web y E2E web)
+
+### Drop (dejar)
+
+| Qué | Por qué |
+|---|---|
+| Empezar tareas sin el detalle escrito en la issue | El detalle se completaba a mitad de camino |
+| Dejar vacías las casillas de la definición de hecho que no aplican | Se ven como trabajo incompleto |
+
+### Add (agregar)
+
+| Qué | Por qué |
+|---|---|
+| Una lista de dependencias de infraestructura (secretos, ambientes) al inicio del sprint | La #201 estuvo bloqueada casi toda la semana por un secreto |
+
+### Keep (conservar)
+
+| Qué | Por qué |
+|---|---|
+| Pruebas E2E contra staging en cada despliegue | Cada CD de `develop` recorre la web de punta a punta contra el ambiente real |
+| Revisión cruzada de PR entre compañeros | Cada PR lo revisa alguien distinto de quien lo hizo |
+
+### Improve (mejorar)
+
+| Qué | Por qué |
+|---|---|
+| Unificar el formato de la definición de hecho en todos los PR desde el principio (`[x] … no aplica, razón`) | Cada PR la marcaba de una forma distinta |
+
+## Aportes de Edwin (móvil y E2E móvil)
+
+### Drop (dejar)
+
+| Qué | Por qué |
+|---|---|
+| Cambios de alcance de último momento | Lo que entra al final queda con poco tiempo para probarlo; MOB-F03, el *stretch*, se terminó el día del cierre |
+| Reuniones innecesarias | Le quitan tiempo al desarrollo y a las pruebas |
+
+### Add (agregar)
+
+| Qué | Por qué |
+|---|---|
+| Más sesiones para compartir conocimiento | Cada integrante conoce a fondo su parte (backend, web, móvil, cloud) y poco la de los demás |
+| Involucrar a QA desde el inicio | Las E2E y la verificación en staging llegaban después del código |
+
+### Keep (conservar)
+
+| Qué | Por qué |
+|---|---|
+| Buena colaboración del equipo | Nos ayudamos cuando alguien se bloqueaba |
+| Comunicación abierta | Los bloqueos y los cambios se hablaron en el grupo |
+
+### Improve (mejorar)
+
+| Qué | Por qué |
+|---|---|
+| Mejor planificación y estimación del sprint | Varias partes se movieron al final del sprint |
+| Revisiones de PR más rápidas | Un PR que espera revisión frena a quien depende de él |
+
+## En qué coincidimos
+
+| Tema | Quiénes | Acuerdo |
+|---|---|---|
+| Revisar los PR más rápido | Juan, Sergio, Edwin | Revisar cada PR en máximo un día hábil |
+| Probar la carga desde el inicio | Juan, Sergio | k6 con cotizaciones nuevas en la primera semana de cada sprint |
+| Dependencias claras desde el inicio | Juan, Harold | Lista de secretos, ambientes y dependencias entre partes en el planning |
+| Planificar y estimar mejor | Juan, Edwin | Sin cambios de alcance después del planning; los *stretch* se deciden ahí |
+| No dejar la documentación para el final | Juan, Sergio | Capturas y documentación en el mismo PR o el mismo día de la fusión |
+| Seguir con las revisiones cruzadas y las E2E en staging | Juan, Sergio, Harold | Se mantienen como están |
+
+Las acciones con responsable están en las [acciones propuestas](#acciones-propuestas) de la sección de Juan.
