@@ -29,6 +29,7 @@ Publicados con GitHub Pages desde `main`. Cómo usarlos: [Guía de usuario](Guia
 
 ## Retroalimentación
 - **[Lecciones aprendidas](Lecciones-aprendidas)**
+- **[Retrospectiva del proyecto (DAKI)](Retrospectiva-DAKI)** — qué dejar, agregar, conservar y mejorar, con el [tablero de Miro](https://miro.com/app/board/uXjVEKiUvHQ=/).
 
 ## Enlaces
 
