@@ -109,6 +109,16 @@ Complementa las [Lecciones aprendidas](Lecciones-aprendidas).
 | Documentar decisiones técnicas al momento | Códigos nuevos como 409 `suscripcion_en_conflicto` y 422 `requerimientos_no_admitidos` no quedaron en los contratos del BFF |
 | Reportar riesgos en un issue | Riesgos como el número de conexiones posibles frente al límite de la base quedaron en comentarios de PR, no en el tablero |
 
+### Acciones propuestas
+
+| Acción | Responsable | Revisión |
+|---|---|---|
+| Correr k6 sobre cada endpoint nuevo el mismo día que se fusiona | Sergio | Planning del próximo sprint |
+| Verificar en staging cada endpoint entregado y dejar el enlace en el PR | Sergio | En cada PR de backend |
+| Registrar en el contrato del BFF cada código de error nuevo en el mismo PR | Sergio | En cada PR de backend |
+| Abrir un issue por cada riesgo técnico que aparezca en una revisión | Sergio | Daily |
+| Pedir una tarea nueva en el grupo apenas cierre las mías | Sergio | Daily |
+
 ## Aportes de Harold (web y E2E web)
 
 ### Drop (dejar)
@@ -136,6 +146,15 @@ Complementa las [Lecciones aprendidas](Lecciones-aprendidas).
 | Qué | Por qué |
 |---|---|
 | Unificar el formato de la definición de hecho en todos los PR desde el principio (`[x] … no aplica, razón`) | Cada PR la marcaba de una forma distinta |
+
+### Acciones propuestas
+
+| Acción | Responsable | Revisión |
+|---|---|---|
+| No empezar una tarea sin el detalle y los criterios escritos en la issue | Harold | Planning del próximo sprint |
+| Llevar al planning la lista de secretos y ambientes que necesita cada historia | Harold y Juan | Planning del próximo sprint |
+| Marcar en la definición de hecho lo que no aplica, con la razón (`[x] … no aplica, razón`) | Todos | En cada PR |
+| Agregar ese formato a la plantilla de PR | Harold | Antes de la entrega final |
 
 ## Aportes de Edwin (móvil y E2E móvil)
 
@@ -167,15 +186,30 @@ Complementa las [Lecciones aprendidas](Lecciones-aprendidas).
 | Mejor planificación y estimación del sprint | Varias partes se movieron al final del sprint |
 | Revisiones de PR más rápidas | Un PR que espera revisión frena a quien depende de él |
 
+### Acciones propuestas
+
+| Acción | Responsable | Revisión |
+|---|---|---|
+| Congelar el alcance después del planning; lo nuevo va al siguiente sprint | Todos | Planning del próximo sprint |
+| Decidir los *stretch* en el planning, con fecha límite para entrar | Edwin | Planning del próximo sprint |
+| Una sesión corta por sprint para mostrar una parte del sistema al resto | Edwin | Cierre de cada sprint |
+| Escribir los pasos de la E2E en la issue antes de empezar el código | Edwin y Harold | Planning del próximo sprint |
+| Quitar o acortar las reuniones sin agenda | Todos | Retrospectiva siguiente |
+
 ## En qué coincidimos
 
-| Tema | Quiénes | Acuerdo |
-|---|---|---|
-| Revisar los PR más rápido | Juan, Sergio, Edwin | Revisar cada PR en máximo un día hábil |
-| Probar la carga desde el inicio | Juan, Sergio | k6 con cotizaciones nuevas en la primera semana de cada sprint |
-| Dependencias claras desde el inicio | Juan, Harold | Lista de secretos, ambientes y dependencias entre partes en el planning |
-| Planificar y estimar mejor | Juan, Edwin | Sin cambios de alcance después del planning; los *stretch* se deciden ahí |
-| No dejar la documentación para el final | Juan, Sergio | Capturas y documentación en el mismo PR o el mismo día de la fusión |
-| Seguir con las revisiones cruzadas y las E2E en staging | Juan, Sergio, Harold | Se mantienen como están |
+Los temas que propuso más de un integrante, con la acción que los atiende y dónde está.
 
-Las acciones con responsable están en las [acciones propuestas](#acciones-propuestas) de la sección de Juan.
+| Tema | Quiénes | Acción acordada | Responsable | Revisión |
+|---|---|---|---|---|
+| Revisar los PR más rápido | Juan, Sergio, Edwin | Revisar cada PR en máximo un día hábil | Todos | Daily |
+| Probar la carga desde el inicio | Juan, Sergio | k6 con cotizaciones nuevas en la primera semana de cada sprint, y sobre cada endpoint nuevo al fusionarlo | Juan y Sergio | Planning del próximo sprint |
+| Dependencias claras desde el inicio | Juan, Harold | Lista de secretos, ambientes y dependencias entre partes de cada historia en el planning | Harold y Juan | Planning del próximo sprint |
+| Avisar a tiempo de bloqueos y riesgos | Juan, Sergio | Avisar en el grupo un bloqueo de más de un día y abrir un issue por cada riesgo técnico | Todos | Daily |
+| Planificar y estimar mejor | Juan, Edwin | Congelar el alcance después del planning y decidir ahí los *stretch* | Todos | Planning del próximo sprint |
+| No dejar la documentación para el final | Juan, Sergio | Capturas y documentación en el mismo PR, con evidencia automática del CI cuando se pueda | Todos | En cada PR |
+| Una definición de hecho clara | Harold | Formato `[x] … no aplica, razón` en la plantilla de PR | Harold | Antes de la entrega final |
+| Seguir con las revisiones cruzadas y las E2E en staging | Juan, Sergio, Harold | Se mantienen como están | Todos | Retrospectiva siguiente |
+
+Las acciones de cada integrante están en su sección:
+[Juan](#acciones-propuestas) · [Sergio](#acciones-propuestas-1) · [Harold](#acciones-propuestas-2) · [Edwin](#acciones-propuestas-3).
